@@ -1,0 +1,17 @@
+[Unit]
+Description=Two-GPU batch queue
+
+[Service]
+Type=simple
+ExecStartPre=/usr/local/bin/gpuq configure-devices
+ExecStart=/usr/local/bin/gpuq daemon
+Restart=on-failure
+RestartSec=5s
+RuntimeDirectory=gpuq
+RuntimeDirectoryMode=0755
+StateDirectory=gpuq
+StateDirectoryMode=0700
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
